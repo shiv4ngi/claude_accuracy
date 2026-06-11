@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>From 65% to 94% Claude Code Accuracy — shiv4ngi.decodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --red:        #D93B2C;   /* header bands, links, accents */
+    --red-dark:   #C7321F;
+    --cream:      #FCF4E4;   /* main page background */
+    --cream-2:    #F5ECD6;   /* source / callout box */
+    --ink:        #36322E;   /* body copy */
+    --ink-soft:   #4A453F;
+    --sage-bg:    #E9E8D7;   /* "why it works" box */
+    --sage-line:  #97A37B;
+    --sage-text:  #8B9A6B;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+
+  .wrap{max-width:860px;margin:0 auto;}
+
+  /* ---------- brand strip ---------- */
+  .brandbar{
+    max-width:860px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 34px 16px;
+  }
+  .brandbar .name{
+    font-family:'JetBrains Mono',monospace;font-weight:700;
+    font-size:17px;letter-spacing:0.02em;color:var(--red);
+  }
+  .brandbar .name span{color:var(--ink);}
+  .brandbar .tag{
+    font-family:'Black Ops One',cursive;
+    font-size:12px;letter-spacing:0.14em;color:var(--ink-soft);opacity:.7;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--red);color:var(--cream);
+    padding:42px 34px 48px;
+  }
+  .badge{
+    display:inline-block;
+    background:var(--cream);color:var(--red);
+    font-family:'Black Ops One',cursive;
+    font-size:15px;letter-spacing:0.10em;
+    padding:7px 14px 5px;border-radius:3px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    font-size:clamp(46px,9vw,74px);
+    line-height:0.96;
+    letter-spacing:0.005em;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-bottom:24px;
+  }
+  .hero .sub{
+    font-size:clamp(17px,2.4vw,21px);
+    line-height:1.5;
+    max-width:620px;
+    color:#FBEFE0;
+  }
+
+  /* ---------- section bands ---------- */
+  .band{
+    background:var(--red);color:var(--cream);
+    padding:18px 34px;
+    display:flex;align-items:center;gap:16px;
+    flex-wrap:wrap;
+  }
+  .band .num{
+    background:var(--cream);color:var(--red);
+    font-family:'Black Ops One',cursive;
+    font-size:14px;letter-spacing:0.10em;
+    padding:7px 13px 5px;border-radius:3px;white-space:nowrap;
+  }
+  .band .label{
+    font-family:'Black Ops One',cursive;
+    font-size:clamp(15px,2.2vw,18px);
+    letter-spacing:0.05em;color:#FBEFE0;
+  }
+
+  /* ---------- body sections ---------- */
+  .body{padding:40px 34px 8px;}
+  .body p{
+    font-size:18px;line-height:1.62;color:var(--ink);
+    margin-bottom:22px;max-width:720px;
+  }
+  .body p strong{font-weight:800;color:var(--ink);}
+  .body em{font-style:italic;color:var(--ink-soft);}
+  code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.90em;background:rgba(217,59,44,0.07);
+    padding:1px 5px;border-radius:4px;color:var(--ink);
+  }
+  a{color:var(--red);text-decoration:underline;text-underline-offset:2px;font-weight:600;}
+  a:hover{color:var(--red-dark);}
+
+  /* ---------- source callout ---------- */
+  .source{
+    margin:30px 34px 14px;
+    background:var(--cream-2);
+    border-left:5px solid var(--red);
+    padding:20px 24px;border-radius:2px;
+    font-size:18px;
+  }
+  .source b{font-weight:800;}
+
+  /* ---------- numbered install steps ---------- */
+  .steps p{margin-bottom:26px;}
+  .steps .n{font-weight:800;color:var(--ink);}
+
+  /* ---------- why it works ---------- */
+  .why{
+    margin:34px 34px 10px;
+    background:var(--sage-bg);
+    border-left:5px solid var(--sage-line);
+    padding:26px 28px;border-radius:2px;
+  }
+  .why h3{
+    font-family:'Black Ops One',cursive;
+    font-size:18px;letter-spacing:0.08em;
+    color:var(--sage-text);margin-bottom:12px;
+  }
+  .why p{font-size:18px;line-height:1.6;color:var(--ink);margin:0;max-width:700px;}
+
+  /* ---------- footer / CTA ---------- */
+  .footer{
+    background:var(--red);color:var(--cream);
+    margin-top:46px;padding:44px 34px 40px;
+  }
+  .footer .big{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(34px,6vw,52px);line-height:0.98;
+    text-transform:uppercase;color:var(--cream);margin-bottom:18px;
+  }
+  .footer .big em{color:#FBD9C9;font-style:normal;}
+  .footer .line{font-size:18px;color:#FBEFE0;max-width:560px;margin-bottom:26px;}
+  .footer .line b{color:#fff;}
+  .pills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px;}
+  .pill{
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35);
+    color:var(--cream);
+    font-family:'JetBrains Mono',monospace;font-weight:700;
+    font-size:15px;padding:8px 18px;border-radius:100px;
+  }
+  .footer .handle{
+    font-family:'JetBrains Mono',monospace;font-weight:700;
+    font-size:18px;color:var(--cream);
+  }
+  .footer .handle span{color:#FBD9C9;}
+
+  @media(max-width:600px){
+    .hero,.band,.body,.footer{padding-left:22px;padding-right:22px;}
+    .source,.why{margin-left:22px;margin-right:22px;}
+    .brandbar{padding-left:22px;padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- brand strip -->
+  <div class="brandbar">
+    <div class="name">shiv4ngi<span>.decodes</span></div>
+    <div class="tag">WEB DEV · AI · BUILDING</div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap" style="padding:0;">
+      <span class="badge">CLAUDE CODE</span>
+      <h1>From 65% to 94%<br/>Claude Code<br/>Accuracy</h1>
+      <p class="sub">There's a single 65-line file that fixes almost every problem people have with Claude Code. It's built from Andrej Karpathy's three biggest complaints about AI coding agents. Drop it in your project folder and Claude reads it automatically.</p>
+    </div>
+  </section>
+
+  <!-- SOURCE -->
+  <div class="source">
+    <b>Source:</b> <a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">Get the Karpathy CLAUDE.md skill file on GitHub →</a>
+  </div>
+
+  <!-- INTRO -->
+  <section class="body">
+    <p>Andrej Karpathy is one of the most respected voices in AI. He was a founding member of OpenAI, ran AI at Tesla, founded Eureka Labs, and joined Anthropic on May 19, 2026. When he posts about why AI coding agents are broken, the rest of the industry pays attention.</p>
+
+    <p>He has three specific complaints about how Claude Code (and every other AI coding agent) actually behaves in the wild. <strong>One — silent assumptions</strong> instead of clarifying questions. <strong>Two — overcomplication</strong>: writing 200 lines when 20 would do. <strong>Three — touching code you never asked it to touch</strong>, sneaking refactors into a 1-line fix.</p>
+
+    <p>Someone took those three complaints and turned them into a 65-line <code>CLAUDE.md</code> file. Drop it into the root of any project, and Claude Code reads it automatically at the start of every session. <strong>Developers using it report accuracy jumps from around 65% up to 94%</strong> on their own benchmark tasks. Setup time: 30 seconds.</p>
+  </section>
+
+  <!-- COMPLAINT 1 -->
+  <div class="band"><span class="num">COMPLAINT 1</span><span class="label">SILENT ASSUMPTIONS INSTEAD OF ASKING</span></div>
+  <section class="body">
+    <p>When a coding agent isn't sure what you mean, it has two choices: ask, or guess. Almost every coding agent guesses by default, because guessing produces output and asking feels like friction. The result is code that compiles but solves a problem you didn't actually have.</p>
+    <p>The Karpathy file forces the opposite behavior. Before writing any code, Claude has to either confirm its understanding of the task in one sentence, or surface the specific ambiguity it ran into and ask. Karpathy's framing from his original post: <em>"The models make wrong assumptions on your behalf and just run along with them without checking. They don't manage their confusion, don't seek clarifications, don't surface inconsistencies."</em></p>
+  </section>
+
+  <!-- COMPLAINT 2 -->
+  <div class="band"><span class="num">COMPLAINT 2</span><span class="label">OVERCOMPLICATION AS THE DEFAULT</span></div>
+  <section class="body">
+    <p>Ask Claude to add a button and you'll often get back a button, a wrapper component, a styled-components theme update, a config file for the wrapper, and a small refactor of the parent. Five files. One feature. Nobody asked for the abstraction.</p>
+    <p>The file's second rule is <strong>simplicity first</strong>: minimum viable code, no speculative abstractions, no preemptive flexibility. If the requirement is to write three similar lines, write three similar lines. The agent only abstracts when there's evidence three things will actually become five.</p>
+  </section>
+
+  <!-- COMPLAINT 3 -->
+  <div class="band"><span class="num">COMPLAINT 3</span><span class="label">TOUCHING CODE YOU DIDN'T ASK ABOUT</span></div>
+  <section class="body">
+    <p>Most developers have lost an afternoon to this: a one-line bug fix that comes back as a 200-line diff because the agent decided to clean up the file while it was in there. The third rule is <strong>surgical changes</strong>. Edit only what was requested. Leave everything else alone. Don't refactor adjacent code. Don't rename variables. Don't reformat. If you think the surrounding code is bad, say so — don't silently change it.</p>
+    <p>There is a fourth rule too: <strong>goal-driven execution</strong>. Every task gets a verifiable success criterion at the start. Did the test pass? Did the bug repro disappear? Did the rendered output match the screenshot? You can't be "done" until the criterion is hit, and you can't be "done with a bunch of opinions added on" either.</p>
+  </section>
+
+  <!-- INSTALL -->
+  <div class="band"><span class="num">INSTALL</span><span class="label">HOW TO ACTUALLY SET IT UP (30 SECONDS)</span></div>
+  <section class="body steps">
+    <p><span class="n">1.</span> Open the GitHub repo: <a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">github.com/multica-ai/andrej-karpathy-skills</a></p>
+    <p><span class="n">2.</span> Copy the contents of <code>CLAUDE.md</code> from the repo.</p>
+    <p><span class="n">3.</span> Paste it into a new file called <code>CLAUDE.md</code> in the root folder of your project. That's the same folder as your <code>package.json</code> or your <code>pyproject.toml</code> or your <code>.git</code> directory.</p>
+    <p><span class="n">4.</span> Save the file. That's it. The next time you open Claude Code in that project, it reads <code>CLAUDE.md</code> automatically at the start of the session. No flags, no commands, no config.</p>
+    <p>If you already have a <code>CLAUDE.md</code> in your project, append the Karpathy rules to the end of your existing file. Claude reads the whole thing.</p>
+  </section>
+
+  <!-- WHY IT WORKS -->
+  <div class="why">
+    <h3>WHY IT WORKS</h3>
+    <p>The file isn't magic. It's just a tight set of rules in a place Claude reads by default. The reason people see 65% → 94% jumps is that Claude Code's default behavior is much sloppier than its capability, and a thoughtful system prompt closes the gap.</p>
+  </div>
+
+  <!-- FOOTER / CTA -->
+  <section class="footer">
+    <div class="big">FOUND THIS <em>USEFUL?</em></div>
+    <div class="line">Follow <b>shiv4ngi.decodes</b> for more web dev &amp; AI breakdowns that actually ship.</div>
+    <div class="pills">
+      <div class="pill">♡ Like</div>
+      <div class="pill">🔖 Save</div>
+      <div class="pill">↗ Share</div>
+    </div>
+    <div class="handle">@<span>shiv4ngi.decodes</span></div>
+  </section>
+
+</body>
+</html>
